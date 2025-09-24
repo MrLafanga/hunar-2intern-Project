@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Vulnerable demo</h2>
+    <form id="f">
+      <input id="msg" placeholder="Type here" />
+      <button type="submit">Send</button>
+    </form>
+    <div id="output"></div>
+
+    <script>
+      document.getElementById('f').addEventListener('submit', function(e){
+        e.preventDefault();
+        var m = document.getElementById('msg').value;
+        // DANGEROUS: inserts user text as HTML
+        document.getElementById('output').innerHTML = "User says: " + m;
+      });
+    </script>
+  </body>
+</html>

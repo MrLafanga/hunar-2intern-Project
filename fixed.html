@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Fixed demo (safe)</h2>
+    <form id="f">
+      <input id="msg" placeholder="Type here" />
+      <button type="submit">Send</button>
+    </form>
+    <div id="output"></div>
+
+    <script>
+      document.getElementById('f').addEventListener('submit', function(e){
+        e.preventDefault();
+        var m = document.getElementById('msg').value;
+        // SAFE: show input as plain text (no HTML allowed)
+        document.getElementById('output').textContent = "User says: " + m;
+      });
+    </script>
+  </body>
+</html>
